@@ -2,7 +2,8 @@
 // import WithTanStackQuery from './components/02-WithTanStackQuery'
 // import LazyQuery from "./components/03-LazyQuery";
 // import MutationExample from "./components/04-MutationExample";
-import CachingExample from "./components/05-CachingExample";
+// import CachingExample from "./components/05-CachingExample";
+import InvalidatingQueries from "./components/06-InvalidatingQueries";
 
 function App() {
   return (
@@ -10,7 +11,9 @@ function App() {
     // <WithTanStackQuery />
     // <LazyQuery />
     // <MutationExample />
-    <CachingExample />
+    // <CachingExample />
+    <InvalidatingQueries/>
+
   );
 }
 
