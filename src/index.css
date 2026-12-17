@@ -66,3 +66,14 @@ button {
   text-transform: capitalize;
 
 }
+
+
+input, textarea {
+  border: 2px solid white;
+  background: transparent;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 380px;
+  width: 100%;
+  color: white;
+}
