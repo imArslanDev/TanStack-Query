@@ -3,7 +3,8 @@
 // import LazyQuery from "./components/03-LazyQuery";
 // import MutationExample from "./components/04-MutationExample";
 // import CachingExample from "./components/05-CachingExample";
-import InvalidatingQueries from "./components/06-InvalidatingQueries";
+// import InvalidatingQueries from "./components/06-InvalidatingQueries";
+import OptimisticQueries from "./components/07-OptimisticQueries";
 
 function App() {
   return (
@@ -12,7 +13,8 @@ function App() {
     // <LazyQuery />
     // <MutationExample />
     // <CachingExample />
-    <InvalidatingQueries/>
+    // <InvalidatingQueries/>
+    <OptimisticQueries/>
 
   );
 }
