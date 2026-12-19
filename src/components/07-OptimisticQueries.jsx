@@ -61,7 +61,9 @@ const OptimisticQueries = () => {
     },
 
     onError: (_err, _updatedPost, context) => {
-      queryClient.setQueryData(["posts"], context?.previousPosts);
+      if (context?.previousPosts) {
+        queryClient.setQueryData(["posts"], context.previousPosts);
+      }
     },
 
     onSettled: () => {
@@ -77,22 +79,40 @@ const OptimisticQueries = () => {
   };
 
   return (
-    <div className="section flex flex-col gap-small text-white">
-      <h3>Optimistic Updates</h3>
-      <p>This example updates the UI immediately before the server responds.</p>
+    <div className="tq-card">
+      <div className="tq-header">
+        <h3>Optimistic Updates</h3>
+        <p>
+          This example updates the UI immediately before the server responds.
+        </p>
+      </div>
 
-      {isLoading && <p>Loading...</p>}
-      {isFetching && <p>Background Fetching...</p>}
-      {isPending && <p>Updating Post...</p>}
-      {isError && <p>Something went wrong: {error.message}</p>}
+      {isLoading && <p className="tq-status">Loading...</p>}
+      {!isLoading && isFetching && (
+        <p className="tq-status">Background Fetching...</p>
+      )}
+      {isPending && <p className="tq-status">Updating Post...</p>}
+      {isError && (
+        <p className="tq-status tq-error">
+          Something went wrong: {error.message}
+        </p>
+      )}
 
-      {posts &&
-        posts.map((post) => (
-          <div key={post.id} className="card">
+      <div className="tq-list">
+        {posts?.map((post) => (
+          <div key={post.id} className="tq-item">
             <h4>{post.title}</h4>
-            <button onClick={() => handleUpdatePost(post)}>Update Title</button>
+            <button
+              type="button"
+              className="tq-btn tq-btn-secondary"
+              disabled={isPending}
+              onClick={() => handleUpdatePost(post)}
+            >
+              {isPending ? "Updating..." : "Update Title"}
+            </button>
           </div>
         ))}
+      </div>
     </div>
   );
 };

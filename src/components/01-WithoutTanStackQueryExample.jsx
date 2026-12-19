@@ -1,17 +1,21 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const WithoutTanStackQueryExample = () => {
-  // States
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Sidefffect
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchPosts() {
+      setIsLoading(true);
+      setError(null);
+
       try {
         const res = await fetch(
           "https://jsonplaceholder.typicode.com/posts?_limit=5",
+          { signal: controller.signal }
         );
 
         if (!res.ok) {
@@ -21,29 +25,46 @@ const WithoutTanStackQueryExample = () => {
         const data = await res.json();
         setPosts(data);
       } catch (err) {
-        setError(err);
+        if (err.name !== "AbortError") {
+          setError(err);
+        }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
     fetchPosts();
+
+    return () => controller.abort();
   }, []);
 
   return (
-    <div className="section">
-      <h2>Intro and Setup</h2>
-      <p>This is our first query without TanStack Query</p>
+    <div className="tq-card">
+      <div className="tq-header">
+        <h2>Without TanStack Query</h2>
+        <p>
+          Manual `useState` + `useEffect` fetching with abort cleanup and error
+          handling.
+        </p>
+      </div>
 
-      {isLoading && <p>Loading...</p>}
-      {error && <p>Something went wrong</p>}
+      {isLoading && <p className="tq-status">Loading...</p>}
+      {error && (
+        <p className="tq-status tq-error">
+          Something went wrong: {error.message}
+        </p>
+      )}
 
-      {posts.map((post) => (
-        <div key={post.id} className="card">
-          <h4>{post.title}</h4>
-          <p>{post.body}</p>
-        </div>
-      ))}
+      <div className="tq-list">
+        {posts.map((post) => (
+          <div key={post.id} className="tq-item">
+            <h4>{post.title}</h4>
+            <p>{post.body}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
