@@ -112,7 +112,7 @@ A clean, hands-on collection of **12 practical examples** covering core to advan
 
 ## Notes on Mock API Behavior
 
-This project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for demonstrations. Because it is a mock API, `POST` and `PATCH` requests return simulated success responses without actually persisting changes on the server. When testing **Optimistic Updates** or **Mutations**, invalidating the query afterward will refetch the original mock data—in a real backend, your changes will persist.
+This project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for demonstrations. Because it is a mock API, `POST` and `PATCH` requests return simulated success responses without actually persisting changes on the server. When testing **Optimistic Updates** or **Mutations**, invalidating the query afterward will refetch the original mock data in a real backend, your changes will persist.
 
 ---
 
