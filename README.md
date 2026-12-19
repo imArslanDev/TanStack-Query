@@ -1,4 +1,4 @@
-# TanStack Query (React Query) Mastery — Examples & Cheatsheet
+# TanStack Query (React Query) Mastery - Examples & Cheatsheet
 
 A clean, hands-on collection of **12 practical examples** covering core to advanced concepts of **TanStack Query (React Query)** built with **React + Vite (JavaScript)**. Every concept lives in its own standalone component using the [JSONPlaceholder](https://jsonplaceholder.typicode.com/) API so you can easily learn, test, and experiment.
 
